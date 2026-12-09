@@ -365,13 +365,10 @@ def document_view(slug, root=""):
  return document_download(slug, root)
 
 def document_download_text(slug, label):
- return '' if slug == 'resume' else f'Download {label} (PDF)'
+ return ''
 
 def background_download_link(slug, title):
- if slug == 'resume':
-  return ''
- return f'<p><a href="{e(document_download(slug, "../"))}" target="_blank" rel="noopener">Download {title} (PDF)</a></p>'
-
+ return ''
 
 home=f'''<main id="main" class="portfolio-home">
 <section class="orbit-hero" aria-labelledby="home-title">
@@ -849,16 +846,7 @@ machining_case=f"""<main id="main" class="case editorial-case case-cnc-machining
 machining_path=OUT/'projects'/'cnc-machining'
 machining_path.mkdir(parents=True,exist_ok=True)
 (machining_path/'index.html').write_text(page(machining_title,machining_case,'../../'),encoding='utf-8')
-project_def document_download_text(slug, label):
- return '' if slug == 'resume' else f'Download {label} (PDF)'
-
-def background_download_link(slug, title):
- if slug == 'resume':
-  return ''
- return f'<p><a href="{e(document_download(slug, "../"))}" target="_blank" rel="noopener">Download {title} (PDF)</a></p>'
-
-
-home=f'''<main id="main" class="project-browser"><header class="editorial-mast projects-mast"><img class="orbit-photo" src="../assets/iss-flyaround.webp" alt="" width="1920" height="1173" fetchpriority="high"><div class="wrap"><h1>Engineering Case Studies</h1><p>Robotics, mechanical design, and experimental research.</p></div><a class="orbit-credit" href="{NASA_GALLERY}">ISS flyaround · Thomas Pesquet / ESA, via NASA</a></header><div class="wrap project-directory"><section aria-labelledby="project-research-title"><h2 id="project-research-title">Research</h2><div class="project-list">{research_cards}</div></section><section aria-labelledby="project-course-title"><h2 id="project-course-title">Coursework and Projects</h2><div class="course-project-cards course-overview-grid">{course_cards}</div></section></div></main>'''
+project_home=f'''<main id="main" class="project-browser"><header class="editorial-mast projects-mast"><img class="orbit-photo" src="../assets/iss-flyaround.webp" alt="" width="1920" height="1173" fetchpriority="high"><div class="wrap"><h1>Engineering Case Studies</h1><p>Robotics, mechanical design, and experimental research.</p></div><a class="orbit-credit" href="{NASA_GALLERY}">ISS flyaround · Thomas Pesquet / ESA, via NASA</a></header><div class="wrap project-directory"><section aria-labelledby="project-research-title"><h2 id="project-research-title">Research</h2><div class="project-list">{research_cards}</div></section><section aria-labelledby="project-course-title"><h2 id="project-course-title">Coursework and Projects</h2><div class="course-project-cards course-overview-grid">{course_cards}</div></section></div></main>'''
 (OUT/'index.html').write_text(page('Engineering Portfolio',home),encoding='utf-8')
 (OUT/'projects'/'index.html').write_text(page('Engineering Case Studies',project_home,'../'),encoding='utf-8')
 (OUT/'background').mkdir(exist_ok=True)
