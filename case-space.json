@@ -1,0 +1,80 @@
+{
+  "express-rack": {
+    "file": "express-rack.webp",
+    "source": "https://www.nasa.gov/image-article/a-robotic-helping-hand/",
+    "credit": "Canadarm2 above the Pacific · NASA / Jonny Kim",
+    "position": "50% 50%"
+  },
+  "mini-roxy": {
+    "file": "mini-roxy.webp",
+    "source": "https://science.nasa.gov/resource/apollo-11-bootprint/",
+    "credit": "Apollo 11 bootprint in lunar soil · NASA",
+    "position": "50% 50%"
+  },
+  "lunabotics": {
+    "file": "lunabotics.webp",
+    "source": "https://science.nasa.gov/resource/apollo-17-gene-cernan-in-lunar-roving-vehicle/",
+    "credit": "Apollo 17 Lunar Roving Vehicle · NASA",
+    "position": "50% 67%"
+  },
+  "mechatronics": {
+    "file": "mechatronics.webp",
+    "source": "https://science.nasa.gov/asset/hubble/repairing-hubble-with-specially-designed-tools-1997/",
+    "credit": "Hubble servicing tools · NASA / STS-82 crew",
+    "position": "50% 50%"
+  },
+  "mavac": {
+    "file": "mavac.webp",
+    "source": "https://www.nasa.gov/image-article/canadarm2-robotic-arm-with-dextre-attached/",
+    "credit": "Canadarm2 and Dextre · NASA",
+    "position": "50% 50%"
+  },
+  "mobile-navigation": {
+    "file": "mobile-navigation.webp",
+    "source": "https://science.nasa.gov/photojournal/perseverance-navcam-image-marks-record-drive/",
+    "credit": "Perseverance Navcam view · NASA/JPL-Caltech",
+    "position": "50% 62%"
+  },
+  "vision-sorting": {
+    "file": "vision-sorting.webp",
+    "source": "https://www.nasa.gov/image-article/canadarm2-unberths-cygnus-from-space-station/",
+    "credit": "Reference photograph of Canadarm2 handling Cygnus · NASA",
+    "position": "50% 46%"
+  },
+  "warehouse": {
+    "file": "warehouse.webp",
+    "source": "https://www.nasa.gov/image-article/astronaut-bob-hines-pictured-inside-cygnus-space-freighter/",
+    "credit": "Reference photograph of cargo operations inside Cygnus · NASA",
+    "position": "50% 50%"
+  },
+  "solidification": {
+    "file": "solidification.webp",
+    "source": "https://www.nasa.gov/image-article/water-droplet-science/",
+    "credit": "Reference photograph of a water-droplet experiment aboard the ISS · NASA / Don Pettit",
+    "position": "50% 50%"
+  },
+  "panama-iqp": {
+    "file": "panama-iqp.webp",
+    "source": "https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?frame=6411&mission=ISS001&roll=E",
+    "credit": "Reference photograph of Panama from the ISS · NASA / Expedition 1",
+    "position": "50% 50%"
+  },
+  "differential-drive": {
+    "file": "differential-drive.webp",
+    "source": "https://science.nasa.gov/photojournal/curiositys-navcams-view-its-wheels/",
+    "credit": "Curiosity’s wheels on Mars · NASA/JPL-Caltech",
+    "position": "50% 50%"
+  },
+  "fruit-picker": {
+    "file": "fruit-picker.webp",
+    "source": "https://www.nasa.gov/image-article/harvest-time/",
+    "credit": "Harvesting lettuce aboard the ISS · NASA",
+    "position": "50% 50%"
+  },
+  "romi-sensing": {
+    "file": "romi-mars-tracks.webp",
+    "source": "https://science.nasa.gov/photojournal/curiosity-views-its-tracks-using-its-navcam/",
+    "credit": "Reference photograph of Curiosity Navcam tracks · NASA/JPL-Caltech",
+    "position": "50% 48%"
+  }
+}
