@@ -364,6 +364,15 @@ def document_download(slug, root=""):
 def document_view(slug, root=""):
  return document_download(slug, root)
 
+def document_download_text(slug, label):
+ return '' if slug == 'resume' else f'Download {label} (PDF)'
+
+def background_download_link(slug, title):
+ if slug == 'resume':
+  return ''
+ return f'<p><a href="{e(document_download(slug, "../"))}" target="_blank" rel="noopener">Download {title} (PDF)</a></p>'
+
+
 home=f'''<main id="main" class="portfolio-home">
 <section class="orbit-hero" aria-labelledby="home-title">
 <img class="orbit-photo" src="assets/earth-from-orbit.webp" alt="" width="2200" height="1466" fetchpriority="high">
@@ -412,7 +421,7 @@ home=f'''<main id="main" class="portfolio-home">
 <figure><img src="assets/personal/payload-operations.webp" width="1100" height="825" alt="Yasmine outside the Huntsville Operations Support Center at NASA Marshall" loading="lazy"><figcaption>Outside the <a href="{NASA_HOSC}">Huntsville Operations Support Center (HOSC)</a> at NASA Marshall.</figcaption></figure>
 <section class="story-documents" aria-labelledby="story-documents-title">
 <h3 id="story-documents-title">Résumé and CV</h3>
-<div>{''.join(f'<div><a href="{e(document_download(slug))}" target="_blank" rel="noopener"><img src="assets/documents/{slug}-preview.webp" width="1224" height="1584" alt="" loading="lazy">Download {label} (PDF)</a><a href="{e(document_view(slug))}" target="_blank" rel="noopener">View {label}</a></div>' for slug,label in (('resume','Résumé'),('cv','CV')))}</div>
+<div>{''.join(f'<div><a href="{e(document_download(slug))}" target="_blank" rel="noopener"><img src="assets/documents/{slug}-preview.webp" width="1224" height="1584" alt="{label}" loading="lazy">{document_download_text(slug, label)}</a><a href="{e(document_view(slug))}" target="_blank" rel="noopener">View {label}</a></div>' for slug,label in (('resume','Résumé'),('cv','CV')))}</div>
 <p id="contact" class="story-contact" aria-label="Contact"><a href="mailto:yjmunizdiaz@wpi.edu">Email</a><a href="{LINKEDIN}">LinkedIn</a></p>
 </section>
 </div>
@@ -432,7 +441,7 @@ background=f'''<main id="main" class="background-page">
 <section id="documents" class="experience-documents" aria-labelledby="documents-title">
 <h4 id="documents-title">Résumé and CV</h4>
 <div class="profile-documents">
-{''.join(f"""<article><h5>{title}</h5><p><a href="{e(document_download(slug, ".." + "/"))}" target="_blank" rel="noopener">Download {title} (PDF)</a></p>
+{''.join(f"""<article><h5>{title}</h5>{background_download_link(slug, title)}
 <a class="document-preview" href="{e(document_view(slug, ".." + "/"))}" target="_blank" rel="noopener" aria-label="Open {title} PDF"><img src="../assets/documents/{slug}-preview.webp" width="1224" height="1584" loading="lazy" alt="{title} preview, page 1"></a>
 <p class="document-preview-label"><a href="{e(document_view(slug, ".." + "/"))}" target="_blank" rel="noopener">View {title}</a></p></article>""" for slug,title in (('resume','Résumé'),('cv','CV')))}
 </div>
@@ -840,7 +849,16 @@ machining_case=f"""<main id="main" class="case editorial-case case-cnc-machining
 machining_path=OUT/'projects'/'cnc-machining'
 machining_path.mkdir(parents=True,exist_ok=True)
 (machining_path/'index.html').write_text(page(machining_title,machining_case,'../../'),encoding='utf-8')
-project_home=f'''<main id="main" class="project-browser"><header class="editorial-mast projects-mast"><img class="orbit-photo" src="../assets/iss-flyaround.webp" alt="" width="1920" height="1173" fetchpriority="high"><div class="wrap"><h1>Engineering Case Studies</h1><p>Robotics, mechanical design, and experimental research.</p></div><a class="orbit-credit" href="{NASA_GALLERY}">ISS flyaround · Thomas Pesquet / ESA, via NASA</a></header><div class="wrap project-directory"><section aria-labelledby="project-research-title"><h2 id="project-research-title">Research</h2><div class="project-list">{research_cards}</div></section><section aria-labelledby="project-course-title"><h2 id="project-course-title">Coursework and Projects</h2><div class="course-project-cards course-overview-grid">{course_cards}</div></section></div></main>'''
+project_def document_download_text(slug, label):
+ return '' if slug == 'resume' else f'Download {label} (PDF)'
+
+def background_download_link(slug, title):
+ if slug == 'resume':
+  return ''
+ return f'<p><a href="{e(document_download(slug, "../"))}" target="_blank" rel="noopener">Download {title} (PDF)</a></p>'
+
+
+home=f'''<main id="main" class="project-browser"><header class="editorial-mast projects-mast"><img class="orbit-photo" src="../assets/iss-flyaround.webp" alt="" width="1920" height="1173" fetchpriority="high"><div class="wrap"><h1>Engineering Case Studies</h1><p>Robotics, mechanical design, and experimental research.</p></div><a class="orbit-credit" href="{NASA_GALLERY}">ISS flyaround · Thomas Pesquet / ESA, via NASA</a></header><div class="wrap project-directory"><section aria-labelledby="project-research-title"><h2 id="project-research-title">Research</h2><div class="project-list">{research_cards}</div></section><section aria-labelledby="project-course-title"><h2 id="project-course-title">Coursework and Projects</h2><div class="course-project-cards course-overview-grid">{course_cards}</div></section></div></main>'''
 (OUT/'index.html').write_text(page('Engineering Portfolio',home),encoding='utf-8')
 (OUT/'projects'/'index.html').write_text(page('Engineering Case Studies',project_home,'../'),encoding='utf-8')
 (OUT/'background').mkdir(exist_ok=True)
